@@ -319,6 +319,7 @@
         <span>Daftar Transaksi Barang Keluar</span>
     </div>
 
+    <div class="table-responsive">
     <table class="table-modern">
         <thead>
             <tr>
@@ -372,6 +373,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 </div>
 
 @include('laporan._pdf_print_script')

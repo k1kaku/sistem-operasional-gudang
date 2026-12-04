@@ -23,5 +23,13 @@ return Application::configure(basePath: dirname(__DIR__))
         );
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->respond(function (\Symfony\Component\HttpFoundation\Response $response) {
+            if ($response->getStatusCode() === 419) {
+                $target = auth()->check() ? url()->previous() : route('login');
+                return redirect($target)
+                    ->with('error', 'Sesi halaman telah kedaluwarsa. Silakan coba kembali.');
+            }
+
+            return $response;
+        });
     })->create();

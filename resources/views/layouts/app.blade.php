@@ -18,7 +18,7 @@
             --border: #edf2ee;
             --text-dark: #0f172a;
             --text-muted: #64748b;
-            --sidebar-width: 270px;
+            --sidebar-width: 240px;
         }
 
         * {
@@ -33,7 +33,8 @@
             color: var(--text-dark);
             display: flex;
             min-height: 100vh;
-            font-size: 15px;
+            font-size: 13.5px;
+            overflow-x: hidden;
         }
 
         /* Sidebar */
@@ -49,23 +50,24 @@
             left: 0;
             height: 100vh;
             max-height: 100vh;
-            z-index: 100;
+            z-index: 120;
             overflow: hidden;
+            transition: transform 0.25s ease;
         }
 
         .sidebar-header {
-            padding: 26px 22px 22px 22px;
+            padding: 20px 18px 16px 18px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 11px;
             flex-shrink: 0;
         }
 
         .sidebar-logo-icon {
-            width: 40px;
-            height: 40px;
+            width: 34px;
+            height: 34px;
             border: 2px solid var(--primary);
-            border-radius: 10px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -74,30 +76,45 @@
         }
 
         .sidebar-logo-text {
-            font-size: 15px;
+            font-size: 13.5px;
             font-weight: 700;
             line-height: 1.25;
             color: var(--text-dark);
+            flex: 1;
+        }
+
+        .sidebar-close-btn {
+            display: none;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: #475569;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .sidebar-nav {
-            padding: 16px 14px;
+            padding: 12px 12px;
             flex: 1;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 3px;
         }
 
         .nav-item {
             display: flex;
             align-items: center;
-            gap: 13px;
-            padding: 11px 16px;
+            gap: 11px;
+            padding: 9px 12px;
             color: #475569;
             text-decoration: none;
-            border-radius: 9px;
-            font-size: 15px;
+            border-radius: 8px;
+            font-size: 13.5px;
             font-weight: 500;
             transition: all 0.2s;
         }
@@ -132,19 +149,19 @@
         }
 
         .submenu-list {
-            padding-left: 40px;
-            margin-top: 4px;
+            padding-left: 34px;
+            margin-top: 2px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 2px;
         }
 
         .submenu-item {
             display: flex;
             align-items: center;
-            gap: 9px;
-            padding: 7px 12px;
-            font-size: 14px;
+            gap: 8px;
+            padding: 6px 10px;
+            font-size: 13px;
             color: var(--text-muted);
             text-decoration: none;
             border-radius: 6px;
@@ -169,7 +186,7 @@
 
         .sidebar-footer {
             margin-top: auto;
-            padding: 20px 16px;
+            padding: 14px 12px;
             border-top: 1px solid var(--border);
             background-color: #ffffff;
             flex-shrink: 0;
@@ -178,15 +195,15 @@
         .btn-sidebar-logout {
             display: flex;
             align-items: center;
-            gap: 13px;
+            gap: 11px;
             width: 100%;
-            padding: 11px 16px;
+            padding: 9px 12px;
             background: none;
             border: none;
             color: #475569;
-            font-size: 15px;
+            font-size: 13.5px;
             font-weight: 500;
-            border-radius: 9px;
+            border-radius: 8px;
             cursor: pointer;
             transition: all 0.2s;
         }
@@ -207,33 +224,60 @@
 
         /* Topbar */
         header.topbar {
-            height: 70px;
+            height: 60px;
             background-color: var(--topbar-bg);
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 36px;
+            padding: 0 24px;
             position: sticky;
             top: 0;
             z-index: 50;
+            gap: 12px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .topbar-page-title {
-            font-size: 17px;
+            font-size: 15.5px;
             font-weight: 600;
             color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .topbar-user-info {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
         .user-avatar-circle {
-            width: 38px;
-            height: 38px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             background-color: #e2ece4;
             color: var(--primary);
@@ -243,15 +287,35 @@
         }
 
         .user-name-text {
-            font-size: 15px;
+            font-size: 13.5px;
             font-weight: 600;
             color: var(--text-dark);
         }
 
         /* Content */
         main.content-area {
-            padding: 32px 36px;
+            padding: 22px 24px;
             flex: 1;
+            min-width: 0;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 110;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Table responsive utility */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* Flash Message */
@@ -281,22 +345,41 @@
         @media (max-width: 900px) {
             aside.sidebar {
                 transform: translateX(-100%);
-                transition: transform 0.3s;
+                box-shadow: 4px 0 24px rgba(15, 23, 42, 0.14);
+            }
+            aside.sidebar.open {
+                transform: translateX(0);
+            }
+            .sidebar-close-btn {
+                display: inline-flex;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
             }
             .main-wrapper {
                 margin-left: 0;
+            }
+            header.topbar {
+                padding: 0 14px;
+                height: 56px;
+            }
+            main.content-area {
+                padding: 16px 14px;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleMobileSidebar(false)"></div>
+
     <!-- Sidebar Navigation -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="appSidebar">
         <!-- Logo Header -->
         <div class="sidebar-header">
             <div class="sidebar-logo-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
@@ -304,6 +387,9 @@
             <div class="sidebar-logo-text">
                 Pengelolaan<br>Operasional Gudang
             </div>
+            <button type="button" class="sidebar-close-btn" onclick="toggleMobileSidebar(false)" aria-label="Tutup Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
         </div>
 
         <!-- Navigation Menu -->
@@ -425,10 +511,15 @@
     <div class="main-wrapper">
         <!-- Topbar -->
         <header class="topbar">
-            <span class="topbar-page-title">@yield('title', 'Dashboard')</span>
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Buka Menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <span class="topbar-page-title">@yield('title', 'Dashboard')</span>
+            </div>
             <div class="topbar-user-info">
                 <div class="user-avatar-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 </div>
                 <span class="user-name-text">{{ ucfirst(Auth::user()->username ?? 'Admin') }}</span>
             </div>
@@ -452,26 +543,26 @@
         </main>
     </div>
 
-    <!-- Global Scale & Typography Upgrade across all menus -->
+    <!-- Global Balanced Scale & Responsive Mobile Styles -->
     <style>
         /* 1. Page Header & Typography */
         main.content-area .page-header,
         main.content-area .page-header-flex,
         main.content-area .header-section {
-            margin-bottom: 28px !important;
+            margin-bottom: 20px !important;
         }
 
         main.content-area .page-title {
-            font-size: 28px !important;
-            font-weight: 750 !important;
+            font-size: 22px !important;
+            font-weight: 700 !important;
             color: var(--text-dark) !important;
             letter-spacing: -0.02em !important;
-            margin-bottom: 6px !important;
+            margin-bottom: 4px !important;
             line-height: 1.25 !important;
         }
 
         main.content-area .page-subtitle {
-            font-size: 15px !important;
+            font-size: 13px !important;
             color: var(--text-muted) !important;
             line-height: 1.4 !important;
         }
@@ -480,24 +571,24 @@
         main.content-area .btn-primary-action,
         main.content-area .btn-primary,
         main.content-area .btn-add {
-            font-size: 15px !important;
-            padding: 12px 20px !important;
-            border-radius: 9px !important;
+            font-size: 13.5px !important;
+            padding: 9px 16px !important;
+            border-radius: 8px !important;
             font-weight: 600 !important;
-            gap: 9px !important;
+            gap: 8px !important;
             transition: all 0.2s !important;
         }
 
         main.content-area .btn-primary-action svg,
         main.content-area .btn-primary svg {
-            width: 19px !important;
-            height: 19px !important;
+            width: 17px !important;
+            height: 17px !important;
         }
 
         main.content-area .btn-secondary {
-            font-size: 14px !important;
-            padding: 11px 18px !important;
-            border-radius: 9px !important;
+            font-size: 13px !important;
+            padding: 9px 14px !important;
+            border-radius: 8px !important;
             font-weight: 600 !important;
         }
 
@@ -507,16 +598,18 @@
         main.content-area .card-filter,
         main.content-area .card-modern,
         main.content-area .card-form,
-        main.content-area .card-detail {
-            padding: 28px !important;
-            border-radius: 16px !important;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02) !important;
+        main.content-area .card-detail,
+        main.content-area .card-calc,
+        main.content-area .card-summary {
+            padding: 20px !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02) !important;
         }
 
         main.content-area .card-table-title,
         main.content-area .panel-title,
         main.content-area .section-title {
-            font-size: 18px !important;
+            font-size: 15.5px !important;
             font-weight: 700 !important;
             color: var(--text-dark) !important;
         }
@@ -524,43 +617,43 @@
         /* 4. Toolbar & Search Inputs */
         main.content-area .table-toolbar,
         main.content-area .filter-bar {
-            margin-bottom: 22px !important;
-            gap: 16px !important;
+            margin-bottom: 16px !important;
+            gap: 12px !important;
         }
 
         main.content-area .search-filter-box {
-            max-width: 360px !important;
+            max-width: 320px !important;
         }
 
         main.content-area .search-filter-input {
-            padding: 12px 16px 12px 42px !important;
-            font-size: 14px !important;
-            border-radius: 9px !important;
+            padding: 9px 14px 9px 36px !important;
+            font-size: 13px !important;
+            border-radius: 8px !important;
         }
 
         main.content-area .search-filter-icon svg {
-            width: 18px !important;
-            height: 18px !important;
+            width: 15px !important;
+            height: 15px !important;
         }
 
         /* 5. Filter Inputs & Controls */
         main.content-area .filter-label {
-            font-size: 13px !important;
+            font-size: 12px !important;
             font-weight: 600 !important;
-            margin-bottom: 7px !important;
+            margin-bottom: 5px !important;
         }
 
         main.content-area .filter-input,
         main.content-area .filter-select {
-            padding: 11px 14px !important;
-            font-size: 14px !important;
+            padding: 8px 12px !important;
+            font-size: 13px !important;
             border-radius: 8px !important;
         }
 
         main.content-area .btn-filter,
         main.content-area .btn-reset {
-            font-size: 14px !important;
-            padding: 11px 18px !important;
+            font-size: 13px !important;
+            padding: 8px 14px !important;
             border-radius: 8px !important;
             font-weight: 600 !important;
         }
@@ -569,8 +662,8 @@
         main.content-area .data-table th,
         main.content-area .table-modern th,
         main.content-area table:not(.no-scale) th {
-            padding: 14px 16px !important;
-            font-size: 13px !important;
+            padding: 10px 12px !important;
+            font-size: 11.5px !important;
             font-weight: 600 !important;
             letter-spacing: 0.03em !important;
         }
@@ -578,9 +671,9 @@
         main.content-area .data-table td,
         main.content-area .table-modern td,
         main.content-area table:not(.no-scale) td {
-            padding: 16px 16px !important;
-            font-size: 14px !important;
-            line-height: 1.45 !important;
+            padding: 11px 12px !important;
+            font-size: 13px !important;
+            line-height: 1.4 !important;
         }
 
         main.content-area .btn-action-edit,
@@ -590,16 +683,17 @@
         main.content-area .btn-action-view,
         main.content-area .btn-bayar,
         main.content-area .btn-lunasi {
-            font-size: 13px !important;
-            padding: 8px 14px !important;
-            border-radius: 7px !important;
+            font-size: 12px !important;
+            padding: 6px 11px !important;
+            border-radius: 6px !important;
             font-weight: 600 !important;
-            gap: 6px !important;
+            gap: 5px !important;
             cursor: pointer !important;
             display: inline-flex !important;
             align-items: center !important;
             text-decoration: none !important;
             transition: all 0.2s !important;
+            white-space: nowrap !important;
         }
 
         /* Edit Button: Soft Blue background, Crisp Dark Blue text */
@@ -672,44 +766,45 @@
         main.content-area .btn-action-view svg,
         main.content-area .btn-bayar svg,
         main.content-area .btn-lunasi svg {
-            width: 15px !important;
-            height: 15px !important;
+            width: 14px !important;
+            height: 14px !important;
         }
 
         /* 7. Summary & Metric Cards across all menus */
         main.content-area .summary-cards-grid,
         main.content-area .stats-grid {
-            gap: 22px !important;
-            margin-bottom: 28px !important;
+            gap: 16px !important;
+            margin-bottom: 20px !important;
         }
 
         main.content-area .summary-card,
         main.content-area .stat-card {
-            padding: 24px 22px !important;
-            border-radius: 14px !important;
+            padding: 18px 18px !important;
+            border-radius: 12px !important;
         }
 
         main.content-area .summary-value,
+        main.content-area .summary-card-val,
         main.content-area .summary-card-value,
         main.content-area .card-value {
-            font-size: 30px !important;
-            font-weight: 750 !important;
-            line-height: 1.15 !important;
+            font-size: 22px !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
         }
 
         main.content-area .summary-label,
         main.content-area .summary-card-label,
         main.content-area .card-label {
-            font-size: 14px !important;
+            font-size: 12.5px !important;
             font-weight: 500 !important;
-            margin-top: 5px !important;
+            margin-top: 4px !important;
         }
 
         /* 8. Tabs Navigation */
         main.content-area .tab-btn,
         main.content-area .nav-tab-btn {
-            font-size: 14px !important;
-            padding: 11px 22px !important;
+            font-size: 13px !important;
+            padding: 9px 16px !important;
             border-radius: 8px !important;
             font-weight: 600 !important;
         }
@@ -717,54 +812,176 @@
         /* 9. Badges */
         main.content-area .badge,
         main.content-area [class*="badge-"] {
-            font-size: 12px !important;
-            padding: 5px 12px !important;
+            font-size: 11.5px !important;
+            padding: 4px 9px !important;
             border-radius: 6px !important;
             font-weight: 600 !important;
+            white-space: nowrap !important;
         }
 
         /* 10. Forms, Detail Views & Modals */
         main.content-area .form-group {
-            margin-bottom: 20px !important;
+            margin-bottom: 16px !important;
         }
 
         main.content-area .form-label,
         main.content-area label:not(.toggle-label):not(.checkbox-label) {
-            font-size: 14px !important;
+            font-size: 13px !important;
             font-weight: 600 !important;
-            margin-bottom: 7px !important;
+            margin-bottom: 6px !important;
             display: inline-block !important;
         }
 
         main.content-area .form-input,
         main.content-area .form-select,
         main.content-area .form-control {
-            font-size: 14px !important;
-            padding: 12px 14px !important;
+            font-size: 13px !important;
+            padding: 9px 12px !important;
             border-radius: 8px !important;
         }
 
         main.content-area .modal-box {
-            border-radius: 18px !important;
-            padding: 32px !important;
-            max-width: 580px !important;
+            border-radius: 14px !important;
+            padding: 24px !important;
+            max-width: 520px !important;
         }
 
         main.content-area .modal-title {
-            font-size: 20px !important;
-            font-weight: 750 !important;
+            font-size: 17px !important;
+            font-weight: 700 !important;
         }
 
         main.content-area .detail-label {
-            font-size: 14px !important;
+            font-size: 13px !important;
             color: var(--text-muted) !important;
         }
 
         main.content-area .detail-value {
-            font-size: 15px !important;
+            font-size: 14px !important;
             font-weight: 600 !important;
             color: var(--text-dark) !important;
         }
+
+        /* 11. Mobile & Tablet Responsive Refinements */
+        @media (max-width: 900px) {
+            main.content-area .page-header-flex {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 12px !important;
+                margin-bottom: 16px !important;
+            }
+
+            main.content-area .page-title {
+                font-size: 19px !important;
+            }
+
+            main.content-area .card-table,
+            main.content-area .card-panel,
+            main.content-area .card-filter,
+            main.content-area .card-modern,
+            main.content-area .card-form,
+            main.content-area .card-detail,
+            main.content-area .card-calc,
+            main.content-area .card-summary {
+                padding: 14px !important;
+                border-radius: 10px !important;
+                overflow-x: auto !important;
+            }
+
+            main.content-area .search-filter-box {
+                max-width: 100% !important;
+            }
+
+            main.content-area .filter-bar {
+                flex-direction: column !important;
+                align-items: stretch !important;
+            }
+
+            main.content-area .filter-bar > *,
+            main.content-area .filter-bar .filter-input {
+                width: 100% !important;
+            }
+
+            main.content-area .btn-action-group {
+                flex-wrap: wrap !important;
+                width: 100% !important;
+            }
+
+            main.content-area .laporan-tabs {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                padding-bottom: 8px !important;
+                margin-bottom: 16px !important;
+            }
+
+            main.content-area .laporan-tab-item {
+                white-space: nowrap !important;
+                flex-shrink: 0 !important;
+                padding: 8px 13px !important;
+                font-size: 12.5px !important;
+            }
+
+            main.content-area .data-table th,
+            main.content-area .table-modern th,
+            main.content-area table:not(.no-scale) th {
+                padding: 9px 10px !important;
+                font-size: 11px !important;
+                white-space: nowrap !important;
+            }
+
+            main.content-area .data-table td,
+            main.content-area .table-modern td,
+            main.content-area table:not(.no-scale) td {
+                padding: 9px 10px !important;
+                font-size: 12.5px !important;
+            }
+
+            main.content-area .modal-box {
+                width: calc(100vw - 24px) !important;
+                max-width: calc(100vw - 24px) !important;
+                max-height: 90vh !important;
+                overflow-y: auto !important;
+                padding: 18px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            main.content-area .form-row {
+                grid-template-columns: 1fr !important;
+            }
+
+            main.content-area .summary-value,
+            main.content-area .summary-card-val,
+            main.content-area .summary-card-value,
+            main.content-area .card-value {
+                font-size: 20px !important;
+            }
+        }
     </style>
+
+    <script>
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('appSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (!sidebar || !overlay) return;
+
+            if (open) {
+                sidebar.classList.add('open');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                toggleMobileSidebar(false);
+            }
+        });
+    </script>
 </body>
 </html>

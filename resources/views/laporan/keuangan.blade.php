@@ -338,6 +338,7 @@
         <span>Rincian Komponen Tagihan per Transaksi</span>
     </div>
 
+    <div class="table-responsive">
     <table class="table-modern">
         <thead>
             <tr>
@@ -418,6 +419,7 @@
             </tr>
         </tfoot>
     </table>
+    </div>
 </div>
 
 @include('laporan._pdf_print_script')

@@ -55,6 +55,7 @@ class InformasiOperasionalTest extends TestCase
         $resAdmin->assertSee('Total Barang Tersimpan');
         $resAdmin->assertSee('Stok Barang per Gudang');
         $resAdmin->assertSee('Transaksi Terbaru');
+        $resAdmin->assertSee('toggleMobileSidebar', false);
 
         // User
         $resUser = $this->actingAs($this->user)->get(route('dashboard'));

@@ -193,8 +193,23 @@
         accent-color: var(--primary);
     }
 
+    .info-sumber-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+    }
+
     @media (max-width: 900px) {
         .form-grid-3, .form-grid-2 {
+            grid-template-columns: 1fr;
+        }
+        .info-sumber-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .info-sumber-grid {
             grid-template-columns: 1fr;
         }
     }
@@ -252,7 +267,7 @@
 
         <!-- Info Box Sumber Transaksi -->
         <div id="infoSumberBox" style="display: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 18px; margin-top: 10px; font-size: 13px;">
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+            <div class="info-sumber-grid">
                 <div>Customer: <strong id="infoCustomer">-</strong></div>
                 <div>Gudang: <strong id="infoGudang">-</strong></div>
                 <div>Tgl Masuk: <strong id="infoTglMasuk">-</strong></div>

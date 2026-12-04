@@ -48,10 +48,10 @@
         /* ─── Main Floating Card ─── */
         .login-card {
             display: flex;
-            width: 1060px;
+            width: 960px;
             max-width: 95vw;
-            min-height: 560px;
-            border-radius: 22px;
+            min-height: 510px;
+            border-radius: 20px;
             overflow: hidden;
             background: #ffffff;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.03);
@@ -266,7 +266,7 @@
 
             .login-banner {
                 flex: none;
-                height: 280px;
+                height: 200px;
             }
 
             .banner-art {
@@ -274,7 +274,7 @@
             }
 
             .login-form-wrapper {
-                padding: 40px 24px;
+                padding: 28px 20px;
             }
 
             .login-box {
@@ -282,9 +282,9 @@
             }
 
             .logo-badge {
-                width: 72px;
-                height: 72px;
-                margin-bottom: 26px;
+                width: 64px;
+                height: 64px;
+                margin-bottom: 20px;
             }
         }
     </style>

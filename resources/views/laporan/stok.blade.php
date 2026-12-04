@@ -327,6 +327,7 @@
         <span>Rekapitulasi Kapasitas & Posisi Stok per Gudang</span>
     </div>
 
+    <div class="table-responsive">
     <table class="table-modern">
         <thead>
             <tr>
@@ -355,6 +356,7 @@
             @endforeach
         </tbody>
     </table>
+    </div>
 </div>
 
 <!-- TABEL RINCIAN PER BARANG -->
@@ -364,6 +366,7 @@
         <span>Rincian Stok Fisik per Komoditas Barang</span>
     </div>
 
+    <div class="table-responsive">
     <table class="table-modern">
         <thead>
             <tr>
@@ -413,6 +416,7 @@
             </tr>
         </tfoot>
     </table>
+    </div>
 </div>
 
 @include('laporan._pdf_print_script')

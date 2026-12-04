@@ -73,4 +73,15 @@ class AuthTest extends TestCase
         $this->assertGuest();
         $response->assertRedirect('/login');
     }
+
+    public function test_regular_user_can_login_with_valid_credentials(): void
+    {
+        $response = $this->post('/login', [
+            'username' => 'user',
+            'password' => 'user123',
+        ]);
+
+        $this->assertAuthenticated();
+        $response->assertRedirect('/dashboard');
+    }
 }

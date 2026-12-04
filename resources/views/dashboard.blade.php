@@ -25,16 +25,16 @@
     .stat-cards-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 22px;
-        margin-bottom: 32px;
+        gap: 16px;
+        margin-bottom: 22px;
     }
 
     .stat-card-custom {
-        border-radius: 14px;
-        padding: 26px 24px;
+        border-radius: 12px;
+        padding: 18px 18px;
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 14px;
         transition: transform 0.2s, box-shadow 0.2s;
     }
 
@@ -64,9 +64,9 @@
     }
 
     .stat-icon-wrapper {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
+        width: 46px;
+        height: 46px;
+        border-radius: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -84,16 +84,16 @@
     }
 
     .stat-number {
-        font-size: 32px;
-        font-weight: 750;
+        font-size: 24px;
+        font-weight: 700;
         color: #0f172a;
         line-height: 1.15;
     }
 
     .stat-label-text {
-        font-size: 14px;
+        font-size: 12.5px;
         color: #64748b;
-        margin-top: 5px;
+        margin-top: 4px;
         font-weight: 500;
     }
 
@@ -101,7 +101,7 @@
     .dashboard-two-col {
         display: grid;
         grid-template-columns: 1.35fr 1fr;
-        gap: 28px;
+        gap: 20px;
     }
 
     .card-panel {
@@ -280,6 +280,13 @@
     @media (max-width: 600px) {
         .stat-cards-grid {
             grid-template-columns: 1fr;
+        }
+        .chart-container {
+            padding: 20px 8px 12px 36px;
+            height: 190px;
+        }
+        .bar-pill {
+            width: 38px;
         }
     }
 </style>
